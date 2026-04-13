@@ -309,13 +309,23 @@ class FromGeneratedDataset(torch.utils.data.Dataset):
         else:
             design_mask = metadata_design_mask
 
+        # Filter out unresolved tokens (e.g. leaving atoms removed during design)
+        if "token_resolved_mask" in metadata:
+            resolved = metadata["token_resolved_mask"].astype(bool)
+            design_mask = design_mask[resolved]
+            metadata_design_mask = metadata_design_mask[resolved]
+
         ss_type = None
         if "ss_type" in metadata:
             ss_type = metadata["ss_type"]
+            if "token_resolved_mask" in metadata:
+                ss_type = ss_type[resolved]
 
         binding_type = None
         if "binding_type" in metadata:
             binding_type = metadata["binding_type"]
+            if "token_resolved_mask" in metadata:
+                binding_type = binding_type[resolved]
 
         # Get features
         feat = self.get_feat(generated_path, design_mask, ss_type, binding_type)
