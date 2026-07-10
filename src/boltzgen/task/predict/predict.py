@@ -139,8 +139,8 @@ class Predict(Task):
             use_ema=self.use_ema,
             checkpoint_diffusion_conditioning=self.checkpoint_diffusion_conditioning,
             map_location="cpu",
-            predict_args=self.predict_args,
             weights_only=False,
+            predict_args=self.predict_args,
             **self.override,
         )
         self.model_module.eval()
