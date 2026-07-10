@@ -1,0 +1,24 @@
+entities:
+  # Designed peptide: Cys + 12 designed residues + Cys
+  # The two cysteines form a disulfide bond to close the loop
+  - protein:
+      id: B
+      sequence: C11..12C
+
+  # Target protein (TL1A monomer, chain A only)
+  - file:
+      path: target.cif
+      include:
+        - chain:
+            id: A
+      binding_types:
+        - chain:
+            id: A
+            binding: 26,48,90,137,139
+      structure_groups: "all"
+
+constraints:
+  # Disulfide bond between Cys1 and Cys14
+  - bond:
+      atom1: [B, 1, SG]
+      atom2: [B, 13, SG]
